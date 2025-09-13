@@ -1,0 +1,59 @@
+Step 3: Configure KRaft mode (Kafka without ZooKeeper)
+
+Kafka 4.x uses KRaft mode, no ZooKeeper needed.
+
+Open PowerShell and go to the Kafka folder:
+
+cd C:\kafka
+
+
+Generate a cluster ID:
+
+.\bin\windows\kafka-storage.bat random-uuid
+
+
+Copy the generated ID.
+
+Format storage:
+
+.\bin\windows\kafka-storage.bat format -t <cluster-id> -c .\config\kraft\server.properties
+
+
+Replace <cluster-id> with the ID you generated.
+
+Step 4: Start Kafka
+
+Start Kafka broker:
+
+.\bin\windows\kafka-server-start.bat .\config\kraft\server.properties
+
+
+You should see logs indicating Kafka started successfully.
+
+Step 5: Test Kafka
+
+Create a topic:
+
+.\bin\windows\kafka-topics.bat --create --topic test-topic --bootstrap-server localhost:9092
+
+
+List topics:
+
+.\bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
+
+
+Start a console producer:
+
+.\bin\windows\kafka-console-producer.bat --topic test-topic --bootstrap-server localhost:9092
+
+
+Type a message and press Enter.
+
+Start a console consumer in another terminal:
+
+.\bin\windows\kafka-console-consumer.bat --topic test-topic --from-beginning --bootstrap-server localhost:9092
+
+
+You should see the messages you typed.
+
+✅ At this point, Kafka is running standalone in KRaft mode on Windows 11.
